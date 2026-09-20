@@ -491,8 +491,11 @@
 
             <div id="rules-box" class="rules-box">
                 <p>&#8226; This test has <span id="cfg-count-display" class="font-semibold">0</span> question(s).</p>
-                <p>&#8226; Time limit: <span id="cfg-duration-display" class="font-semibold">0</span> minutes. The test submits automatically when time runs out.</p>
-                <p>&#8226; Once started, do not switch tabs, open other apps, or exit full-screen. Doing so is recorded as a warning, and after <span id="cfg-maxv-display" class="font-semibold">0</span> warnings the test will submit automatically.</p>
+                <p>&#8226; Time limit: <span id="cfg-duration-display" class="font-semibold">0</span> minutes. The test
+                    submits automatically when time runs out.</p>
+                <p>&#8226; Once started, do not switch tabs, open other apps, or exit full-screen. Doing so is recorded
+                    as a warning, and after <span id="cfg-maxv-display" class="font-semibold">0</span> warnings the test
+                    will submit automatically.</p>
                 <p>&#8226; The test cannot be retaken once submitted.</p>
             </div>
 
@@ -585,7 +588,7 @@
             <p id="result-status-msg" class="status-msg"></p>
 
             <div class="actions">
-                <button id="download-btn" class="btn btn-blue">Download Result File</button>
+                <!--<button id="download-btn"   class="btn btn-blue" hidden>Download Result File</button> -->
                 <button id="close-btn" class="btn btn-gray">Close Test</button>
             </div>
             <p id="close-fallback-msg" class="hidden close-fallback">This tab didn't close automatically &mdash; you
@@ -642,7 +645,7 @@
         ------------------------------------------ */
 
         const CONFIG = {
-            testTitle: "END OF MONTH TEST",     // shown as the page/test title
+            testTitle: "C.C.C END OF MONTH TEST",     // shown as the page/test title
             subject: "English Language",           // shown under the title
             groups: ["Group 1", "Group 2", "Group 3", "Group 4", "Group 5", "Group 6"], // options in the Group dropdown 
             durationMinutes: 30,                  // exam length
@@ -1533,13 +1536,13 @@
 
         function updateResultStatusMessage() {
             if (autoSubmitStatus === 'success') {
-                resultStatusMsg.textContent = 'Your results were sent to your teacher automatically. You can still download a copy below for your own records.';
+                resultStatusMsg.textContent = 'Your results were sent to your teacher automatically.';
             } else if (autoSubmitStatus === 'failed') {
-                resultStatusMsg.textContent = "We couldn't send your results automatically (check your internet connection). Please download the result file below and send it to your teacher.";
+                resultStatusMsg.textContent = "We couldn't send your results automatically (check your internet connection). Ask your teacher for help!.";
             } else if (autoSubmitStatus === 'pending') {
                 resultStatusMsg.textContent = 'Sending your results to your teacher...';
             } else {
-                resultStatusMsg.textContent = 'Please tell your teacher you have finished, and download your result file below if asked to submit it.';
+                resultStatusMsg.textContent = 'Please tell your teacher you have finished';
             }
         }
 
@@ -1573,32 +1576,47 @@
             return lines.join('\n');
         }
 
-        downloadBtn.addEventListener('click', () => {
+       /** downloadBtn.addEventListener('click', () => {
             if (!window.jspdf) { alert('The PDF is still loading. Please wait and try in few seconds'); return; }
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF();
-            //const blob = new Blob([lastReportText], { type: 'pdf/plain' });
-            //const url = URL.createObjectURL(blob);
-            //const a = document.createElement('a');
-            const splitText = doc.splitTextToSize(lastReportText, 180);
 
-            //render text to pdf at x=15mm, y=15mm
-            doc.text(splitText, 15, 15);
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const pageHight = doc.internal.pageSize.getHeight();
+
+            const marginLeft = 15;
+            const marginTop = 20;
+            const marginBottom = 20;
+            const textWidth = pageWidth - marginLeft * 2;
+
+            const fontSize = 11;
+            const lineHeight = 5;
+
+            doc.setFontSize(fontSize);
+
+            // convert full report into lines to fit the page with
+            const lines = doc.splitTextToSize(lastReportText || '', textWidth);
+            let y = marginTop;
+            lines.forEach(line => {
+                //add page where theres no room for another line
+                if (y > pageHight - marginBottom) {
+                    doc.addPage();
+                    y = marginTop;
+                }
+                //render text to pdf 
+                doc.text(line, marginLeft, y);
+                y += lineHeight
+            });
 
             const safeGroup = (studentGroup || 'group').replace(/[^a-z0-9]+/gi, '_');
             const safeName = (studentName || 'student').replace(/[^a-z0-9]+/gi, '_');
             const safeId = (studentId || 'id').replace(/[^a-z0-9]+/gi, '_');
-            //a.href = url;
-            //a.download = safeGroup + '_' + safeName + '_' + safeId + '_results.pdf';
-            //document.body.appendChild(a);
-            //a.click();
-            // document.body.removeChild(a);
-            //URL.revokeObjectURL(url);
+
             const fileName = `${safeGroup}_${safeName}_${safeId}_results.pdf`;
 
             doc.save(fileName);
             resultDownloaded = true;
-        });
+        });*/
 
         closeBtn.addEventListener('click', () => {
             const backendConfirmedOk = autoSubmitStatus === 'success';
