@@ -679,43 +679,49 @@
                 {
                     type: "choice",
                     question: "What is the capital of France?",
-                    answers: ["Paris", "London", "Berlin", "Madrid"],
+                    answers: ["A) Paris", "B) London", "C) Berlin", "D) Madrid"],
                     correct: 0
                 },
                 {
                     type: "choice",
                     question: "Read and complete the sentence. 'My friend Alex is American,he's from a city in ________' ",
-                    answers: ["USA", "the SAU", "the USA", "the UAE"],
+                    answers: ["A) USA", "B) the SAU", "C) the USA", "D) the UAE"],
                     correct: 2
                 },
                 {
                     type: "choice",
                     question: "Read and complete the sentence. 'This is my friend Lina, she's from Moscow in________ and she's Russian.' ",
-                    answers: ["The GB", "Spain", "Russia", "the UAE"],
+                    answers: ["A) The GB", "B) Spain", "C) Russia", "D) the UAE"],
                     correct: 2
                 },
                 {
                     type: "choice",
                     question: "Read and complete the sentence. 'My friend's name is Maria and she's from Brazil, she's ________.'",
-                    answers: ["Beijing", "Brazilian", "Mexican", "British"],
+                    answers: ["A) Beijing", "B) Brazilian", "C) Mexican", "D) British"],
                     correct: 1
                 },
                 {
                     type: "choice",
                     question: "Read and complete the sentence. 'His name is Carlo and he's ______ from Italy.' ",
-                    answers: ["Itolian", "Polish", "Italian", "Russia"],
+                    answers: ["A) Itolian", "B) Polish", "C) Italian", "D) Russia"],
                     correct: 2
                 },
                 {
                     type: "choice",
-                    question: "Read and complete the sentence. 'John is British and he's from Manchester, a city in ________.'",
-                    answers: ["Britain", "South Africa", "Batman", "German"],
+                    question: "Read and complete the sentence. 'His name is Carlo and he's ______ from Italy.' ",
+                    answers: ["A) Itolian", "B) Polish", "C) Italian", "D) Russia"],
+                    correct: 2
+                },
+                {
+                    type: "choice",
+                    question: "A tenant fills out a housing registration form: 'Name: Leo Park | Phone: 555-0184 | Street: 78 Oak Road'. How should Leo say the street number and phone digits aloud using numbers?",
+                    answers: ["A) seventy-eight Oak Road; five-five-five, zero-one-eight-four", "B) seventeen-eight Oak Road; fifty-five-five, zero-eighteen-four", "C) seven-eighty Oak Road; five-five-five, zero-one-forty-eight", "D) seventy-eight Oak Road; five hundred fifty-five, one hundred eighty-four"],
                     correct: 0
                 },
                 {
                     type: "choice",
                     question: "Which word is closest in meaning to 'happy'?",
-                    answers: ["Sad", "Joyful", "Angry", "Tired"],
+                    answers: ["A) Sad", "B) Joyful", "C) Angry", "D) Tired"],
                     correct: 1
                 },
                 // --- multiple choice with an image ---
@@ -724,9 +730,10 @@
                     image: "images/busyrainystreet.jpg",
                     question: "Which sentence best describes this image?",
                     answers: [
-                        "A sunny beach with children playing.",
-                        "A busy city street on a rainy day.",
-                        "A snowy mountain peak."
+                        "A) A sunny beach with children playing.",
+                        "B) A busy city street on a rainy day.",
+                        "C) A snowy mountain peak.",
+                        "D) I dont know"
                     ],
                     correct: 1
                 },
@@ -735,9 +742,9 @@
                     image: "images/australiaflag.png",
                     question: "Which sentence best describes this image?",
                     answers: [
-                        "This is the flag of Spain. It's for the Spanish",
-                        "This is the flag of Australia. It's for the Australian.",
-                        "This is the flag of America. It's for the American.",
+                        "A) This is the flag of Spain. It's for the Spanish",
+                        "B) This is the flag of Australia. It's for the Australian.",
+                        "C) This is the flag of America. It's for the American.",
                     ],
                     correct: 1
                 },
@@ -746,9 +753,9 @@
                     image: "images/japanflag.png",
                     question: "Which sentence best describes this image?",
                     answers: [
-                        "This is the flag of Spain. It's for the Spanish",
-                        "This is the flag of China. It's for the Chinese",
-                        "This is the flag of Janpan. It's for the Japanese.",
+                        "A) This is the flag of Spain. It's for the Spanish",
+                        "B) This is the flag of China. It's for the Chinese",
+                        "C) This is the flag of Janpan. It's for the Japanese.",
                     ],
                     correct: 2
                 },
@@ -757,9 +764,9 @@
                     image: "images/theuk.jpg",
                     question: "Which sentence best describes this image?",
                     answers: [
-                        "This is the flag of Spain. It's for the Spanish",
-                        "This is the flag of the UK. It's for the British",
-                        "This is the flag of Australia. It's for the Australian.",
+                        "A) This is the flag of Spain. It's for the Spanish",
+                        "B) This is the flag of the UK. It's for the British",
+                        "C) This is the flag of Australia. It's for the Australian.",
                     ],
                     correct: 1
                 },
@@ -768,9 +775,9 @@
                     image: "images/spainflag.jpg",
                     question: "Which sentence best describes this image?",
                     answers: [
-                        "This is the flag of Spain. It's for the Spanish",
-                        "This is the flag of China. It's for the Chinese",
-                        "This is the flag of Australia. It's for the Australian.",
+                        "A) This is the flag of Spain. It's for the Spanish",
+                        "B) This is the flag of China. It's for the Chinese",
+                        "C) This is the flag of Australia. It's for the Australian.",
                     ],
                     correct: 0
                 },
@@ -778,7 +785,7 @@
                     type: "choice",
                     passage: "Read the sentence and choose the best answer A, B or C",
                     question: "Hello, my name's joe and I_____ from London",
-                    answers: ["A) am", "B) is", "C) are"],
+                    answers: ["A) am", "B) is", "C) are", "D) None"],
                     correct: 0
                 },
                 {
@@ -926,6 +933,14 @@
                     correct: 1
 
                 },
+                {
+                    type: "choice",
+                    audio: "audios/phoneNumber.mp3",
+                    question: "Listen to the audio clip and choose the best answer.",
+                    answers: ["A) B", "B) D", "C) A", "D) C"],
+                    correct: 2
+
+                },
 
                 // --- reading comprehension (passage + multiple choice) ---
                 {
@@ -985,8 +1000,15 @@
                 {
                     type: "choice",
                     Question: "At an airport security check, an officer asks about two items in your carry-on: a tablet and a pair of keys. Which response applies plural nouns and 'have' correctly?",
-                    answers: ["A) Nationality, goodbye phrase, full stop, and negative 'be' verb", "B) Question about age, goodbye, country name, and capital letters", "C) I have a tablet and two keys in my bag", "D) I has a tablet and two key in my bag."],
+                    answers: ["A) I have two tablet and a keys in my bag", "B) I am have a tablet and two keies in my bag.", "C) I have a tablet and two keys in my bag", "D) I has a tablet and two key in my bag."],
                     correct: 2
+
+                },
+                {
+                    type: "choice",
+                    Question: "You are describing a small, inexpensive flat in a noisy street to a friend looking for a home. Which pair of sentences uses 'it's', 'it isn't', and adjectives accurately?",
+                    answers: ["A) It's small and cheap, and it isn't quiet.", "B) It's small and cheap, and it aren't quiet.", "C) It's a small and a cheap, and it no quiet.", "D) It small and cheap, and isn't it quiet."],
+                    correct: 0
 
                 },
 
